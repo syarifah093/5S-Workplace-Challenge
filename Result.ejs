@@ -1,0 +1,94 @@
+<%- include('partials/head', { title: 'Hasil Audit' }) %>
+<%
+  const bestKey = audit.category.key;
+  const tidyCount = Math.ceil((audit.score / 100) * sceneIcons.length);
+%>
+<main class="wrap">
+  <h1 class="page-title">Hasil audit: <%= area.name %></h1>
+
+  <section class="result-top">
+    <div class="score-card cat-<%= bestKey %>">
+      <div class="score-num"><%= audit.score %><small>%</small></div>
+      <div class="score-cat"><%= audit.category.label %> (<%= audit.category.id %>)</div>
+      <p><%= audit.earned %> dari <%= audit.maxPoints %> poin</p>
+      <% if (audit.score >= passScore) { %>
+        <p class="pass">Lolos. Level berikutnya <%= isLastLevel ? 'sudah tidak ada, kamu menyelesaikan semua area!' : 'terbuka.' %></p>
+      <% } else { %>
+        <p class="fail">Belum lolos. Butuh nilai minimal <%= passScore %> untuk membuka level berikutnya.</p>
+      <% } %>
+    </div>
+
+    <div class="card breakdown">
+      <h2>Nilai tiap prinsip</h2>
+      <% principles.forEach(function(p){ const v = audit.scores[p.key]; %>
+        <div class="brow">
+          <span class="bname"><%= p.icon %> <%= p.name %> <small><%= p.sub %></small></span>
+          <div class="bbar"><div class="bfill <%= v < 10 ? 'low' : (v < 15 ? 'mid' : 'high') %>" style="width: <%= v * 5 %>%"></div></div>
+          <strong class="bval"><%= v %>/20</strong>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Kondisi area kerja</h2>
+    <div class="ba">
+      <div>
+        <h3>Sebelum</h3>
+        <div class="scene">
+          <% sceneIcons.forEach(function(ic, i){ %><span class="mess" style="--r: <%= ((i * 37) % 70) - 35 %>deg; --y: <%= (i * 11) % 18 %>px"><%= ic %></span><% }) %>
+        </div>
+      </div>
+      <div>
+        <h3>Sesudah</h3>
+        <div class="scene after">
+          <% sceneIcons.forEach(function(ic, i){ %>
+            <% if (i < tidyCount) { %><span class="tidy"><%= ic %></span>
+            <% } else { %><span class="mess faded" style="--r: <%= ((i * 37) % 70) - 35 %>deg; --y: <%= (i * 11) % 18 %>px"><%= ic %></span><% } %>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+    <p class="muted"><%= tidyCount %> dari <%= sceneIcons.length %> benda kini tertata. Semakin tinggi nilai auditmu, semakin rapi area kerjanya.</p>
+  </section>
+
+  <section class="card ai">
+    <h2>🤖 Rekomendasi perbaikan</h2>
+    <p class="ai-summary"><%= advice.summary %></p>
+    <% if (advice.items.length) { %>
+      <ul class="reco">
+        <% advice.items.forEach(function(r){ %>
+          <li class="reco-<%= r.priority.key %>">
+            <div class="reco-head"><strong><%= r.name %></strong><span class="badge prio-<%= r.priority.key %>"><%= r.priority.label %> (<%= r.percent %>%)</span></div>
+            <p><%= r.advice %></p>
+            <p class="muted"><%= r.action %></p>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </section>
+
+  <div class="row actions-row">
+    <a class="btn" href="/challenge/<%= area.key %>">Ulangi level</a>
+    <% if (nextArea) { %><a class="btn primary" href="/challenge/<%= nextArea.key %>">Lanjut: <%= nextArea.name %></a><% } %>
+    <a class="btn ghost" href="/levels">Pilih area</a>
+  </div>
+
+  <section class="card">
+    <h2>Riwayat audit terakhir</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Area</th><th>Nilai</th><th>Kategori</th><th>Waktu</th></tr></thead>
+        <tbody>
+          <% history.forEach(function(h){ %>
+            <tr class="<%= h.id === currentId ? 'current' : '' %>">
+              <td>Level <%= h.level %></td><td><strong><%= h.score %></strong></td><td><%= h.category %></td>
+              <td><%= new Date(h.at).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<%- include('partials/foot') %>

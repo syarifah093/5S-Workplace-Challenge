@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | 5S Workplace Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark">5S</span> Workplace Challenge</a>
+  <nav class="topnav">
+    <% if (typeof player !== 'undefined' && player) { %>
+      <a href="/levels">Pilih area</a>
+      <span class="who" title="Pemain aktif">👷 <%= player.name %></span>
+      <a href="/switch" class="muted-link">Ganti pemain</a>
+    <% } %>
+  </nav>
+</header>
+<div class="hazard" aria-hidden="true"></div>

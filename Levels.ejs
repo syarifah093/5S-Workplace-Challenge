@@ -1,0 +1,26 @@
+<%- include('partials/head', { title: 'Pilih Area' }) %>
+<main class="wrap">
+  <h1 class="page-title">Pilih area kerja</h1>
+  <p class="lead small">Dapatkan nilai audit minimal <strong><%= passScore %></strong> untuk membuka area berikutnya.</p>
+  <% if (notice) { %><p class="alert warn"><%= notice %></p><% } %>
+
+  <div class="level-grid">
+    <% areas.forEach(function(a){ %>
+      <article class="level-card <%= a.locked ? 'locked' : '' %>">
+        <div class="level-ico"><%= a.locked ? '🔒' : a.icon %></div>
+        <h2>Level <%= a.level %>: <%= a.name %></h2>
+        <p><%= a.tagline %></p>
+        <% if (a.locked) { %>
+          <p class="muted">Selesaikan Level <%= a.level - 1 %> terlebih dahulu.</p>
+          <button class="btn" disabled>Terkunci</button>
+        <% } else { %>
+          <% if (a.best !== null) { %>
+            <p class="best">Nilai terbaik: <strong><%= a.best %></strong> <span class="badge cat-<%= a.category.key %>"><%= a.category.label %></span></p>
+          <% } else { %><p class="muted">Belum pernah dimainkan.</p><% } %>
+          <a class="btn primary" href="/challenge/<%= a.key %>"><%= a.best !== null ? 'Main lagi' : 'Mulai audit' %></a>
+        <% } %>
+      </article>
+    <% }) %>
+  </div>
+</main>
+<%- include('partials/foot') %>

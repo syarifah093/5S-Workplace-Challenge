@@ -1,0 +1,22 @@
+<%- include('partials/head', { title: area.name }) %>
+<main class="wrap game">
+  <section class="hud" aria-label="Progres permainan">
+    <div class="hud-top">
+      <h1 class="hud-title"><span><%= area.icon %></span> Level <%= area.level %>: <%= area.name %></h1>
+      <div class="points" aria-live="polite">Poin sementara <strong id="points">0</strong><span>/100</span></div>
+    </div>
+    <ol class="steps" id="steps">
+      <% principles.forEach(function(p, i){ %>
+        <li data-step="<%= i %>"><span class="step-ico"><%= p.icon %></span><span class="step-name"><%= p.name %></span><small id="sc-<%= p.key %>">0/20</small></li>
+      <% }) %>
+    </ol>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><div class="bar-fill" id="barFill"></div></div>
+  </section>
+
+  <section class="card stage" id="stage" aria-live="polite"></section>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+
+<script>window.GAME = <%- gameJson %>;</script>
+<script src="/js/game.js"></script>
+<%- include('partials/foot') %>

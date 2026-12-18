@@ -1,0 +1,19 @@
+{
+  "name": "5s-workplace-challenge",
+  "version": "1.0.0",
+  "description": "Game edukasi 5S Workplace Improvement (Express + EJS + Sequelize)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "sequelize": "^6.37.3",
+    "sqlite3": "^5.1.7"
+  }
+}

@@ -1,0 +1,47 @@
+<%- include('partials/head', { title: 'Beranda' }) %>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>5S Workplace Challenge</h1>
+      <p class="lead">Kamu adalah petugas yang harus membereskan area kerja yang berantakan. Selesaikan lima tantangan 5S, kumpulkan nilai audit setinggi mungkin, lalu buka area kerja berikutnya.</p>
+
+      <% if (error) { %><p class="alert bad" role="alert"><%= error %></p><% } %>
+
+      <% if (player) { %>
+        <div class="resume">
+          <p>Selamat datang kembali, <strong><%= player.name %></strong>.</p>
+          <div class="row">
+            <a class="btn primary big" href="/levels">Start Game</a>
+            <a class="btn ghost" href="/switch">Ganti pemain</a>
+          </div>
+        </div>
+      <% } else { %>
+        <form class="start-form" method="post" action="/start">
+          <label for="name">Nama pemain</label>
+          <div class="row">
+            <input id="name" name="name" type="text" required minlength="2" maxlength="30" placeholder="Contoh: Demo" autocomplete="nickname">
+            <button class="btn primary big" type="submit">Start Game</button>
+          </div>
+          <small>Nama baru otomatis dibuat. Pakai nama yang sama untuk melanjutkan progres.</small>
+        </form>
+      <% } %>
+    </div>
+
+    <div class="pegboard" role="img" aria-label="Ilustrasi papan alat bengkel: alat tergantung rapi pada siluetnya, satu siluet masih kosong">
+      <div class="peg"><span class="tool">🔧</span><i>Kunci pas</i></div>
+      <div class="peg"><span class="tool">🔨</span><i>Palu</i></div>
+      <div class="peg empty"><span class="tool">📏</span><i>Meteran</i></div>
+      <div class="peg"><span class="tool">🪛</span><i>Obeng</i></div>
+      <div class="peg"><span class="tool">🦺</span><i>APD</i></div>
+      <div class="peg empty"><span class="tool">🔩</span><i>Baut</i></div>
+      <p class="peg-note">Dua alat belum kembali ke tempatnya. Bantu rapikan.</p>
+    </div>
+  </section>
+
+  <section class="s-strip" aria-label="Lima prinsip 5S">
+    <% principles.forEach(function(p){ %>
+      <div class="s-item"><span class="s-ico"><%= p.icon %></span><strong><%= p.name %></strong><span><%= p.sub %></span></div>
+    <% }) %>
+  </section>
+</main>
+<%- include('partials/foot') %>
